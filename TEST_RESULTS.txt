@@ -1,77 +1,114 @@
 
-> ai-works-marketing-cloud@2.0.0 test
+> ai-works-marketing-cloud@2.2.0 test
 > node --test tests/*.test.js
 
 TAP version 13
 # Subtest: draft YouTube Shorts
 ok 1 - draft YouTube Shorts
   ---
-  duration_ms: 9.367793
+  duration_ms: 4.333857
   type: 'test'
   ...
 # Subtest: draft Instagram Reels
 ok 2 - draft Instagram Reels
   ---
-  duration_ms: 0.755939
+  duration_ms: 0.401244
   type: 'test'
   ...
 # Subtest: draft TikTok
 ok 3 - draft TikTok
   ---
-  duration_ms: 0.400243
+  duration_ms: 0.377614
   type: 'test'
   ...
 # Subtest: draft 네이버 블로그
 ok 4 - draft 네이버 블로그
   ---
-  duration_ms: 0.381722
+  duration_ms: 0.425088
   type: 'test'
   ...
 # Subtest: UTM preserves query and hash
 ok 5 - UTM preserves query and hash
   ---
-  duration_ms: 1.714457
+  duration_ms: 0.99581
   type: 'test'
   ...
 # Subtest: reject unsafe URL
 ok 6 - reject unsafe URL
   ---
-  duration_ms: 0.461778
+  duration_ms: 0.283567
   type: 'test'
   ...
 # Subtest: duration validation
 ok 7 - duration validation
   ---
-  duration_ms: 0.447743
+  duration_ms: 0.174081
   type: 'test'
   ...
 # Subtest: config refuses secrets
 ok 8 - config refuses secrets
   ---
-  duration_ms: 45.262955
+  duration_ms: 25.471515
   type: 'test'
   ...
 # Subtest: config public key
 ok 9 - config public key
   ---
-  duration_ms: 1.107083
+  duration_ms: 0.905202
   type: 'test'
   ...
 # Subtest: health
 ok 10 - health
   ---
-  duration_ms: 1.020342
+  duration_ms: 0.73201
   type: 'test'
   ...
-1..10
-# tests 10
+# Subtest: 7 days and 2 channels
+ok 11 - 7 days and 2 channels
+  ---
+  duration_ms: 7.447991
+  type: 'test'
+  ...
+# Subtest: 30 days
+ok 12 - 30 days
+  ---
+  duration_ms: 1.005622
+  type: 'test'
+  ...
+# Subtest: daily crossing year
+ok 13 - daily crossing year
+  ---
+  duration_ms: 0.258142
+  type: 'test'
+  ...
+# Subtest: invalid dates and times
+ok 14 - invalid dates and times
+  ---
+  duration_ms: 0.339998
+  type: 'test'
+  ...
+# Subtest: deduplicate channels
+ok 15 - deduplicate channels
+  ---
+  duration_ms: 0.200897
+  type: 'test'
+  ...
+# Subtest: recommendation opt-in
+ok 16 - recommendation opt-in
+  ---
+  duration_ms: 0.125191
+  type: 'test'
+  ...
+1..16
+# tests 16
 # suites 0
-# pass 10
+# pass 16
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 221.76754
-Browser UI test BLOCKED: Chromium ERR_BLOCKED_BY_ADMINISTRATOR on local and intercepted URLs. No UI test pass claimed.
-Legacy V1.7 archive contents: byte-for-byte comparison PASS.
-JavaScript syntax check (app.js): PASS.
+# duration_ms 130.36346
+
+JS syntax: PASS
+Browser: blocked by environment (ERR_BLOCKED_BY_ADMINISTRATOR)
+Live Supabase migration/RLS/Cron and deployment: NOT RUN
