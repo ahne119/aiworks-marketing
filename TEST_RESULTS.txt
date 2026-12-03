@@ -1,102 +1,102 @@
 
-> ai-works-marketing-cloud@2.2.0 test
+> ai-works-marketing-cloud@2.3.0 test
 > node --test tests/*.test.js
 
 TAP version 13
 # Subtest: draft YouTube Shorts
 ok 1 - draft YouTube Shorts
   ---
-  duration_ms: 4.333857
+  duration_ms: 4.597061
   type: 'test'
   ...
 # Subtest: draft Instagram Reels
 ok 2 - draft Instagram Reels
   ---
-  duration_ms: 0.401244
+  duration_ms: 0.301412
   type: 'test'
   ...
 # Subtest: draft TikTok
 ok 3 - draft TikTok
   ---
-  duration_ms: 0.377614
+  duration_ms: 0.259475
   type: 'test'
   ...
 # Subtest: draft 네이버 블로그
 ok 4 - draft 네이버 블로그
   ---
-  duration_ms: 0.425088
+  duration_ms: 0.224798
   type: 'test'
   ...
 # Subtest: UTM preserves query and hash
 ok 5 - UTM preserves query and hash
   ---
-  duration_ms: 0.99581
+  duration_ms: 1.223236
   type: 'test'
   ...
 # Subtest: reject unsafe URL
 ok 6 - reject unsafe URL
   ---
-  duration_ms: 0.283567
+  duration_ms: 0.296341
   type: 'test'
   ...
 # Subtest: duration validation
 ok 7 - duration validation
   ---
-  duration_ms: 0.174081
+  duration_ms: 0.220278
   type: 'test'
   ...
 # Subtest: config refuses secrets
 ok 8 - config refuses secrets
   ---
-  duration_ms: 25.471515
+  duration_ms: 31.062818
   type: 'test'
   ...
 # Subtest: config public key
 ok 9 - config public key
   ---
-  duration_ms: 0.905202
+  duration_ms: 0.638139
   type: 'test'
   ...
 # Subtest: health
 ok 10 - health
   ---
-  duration_ms: 0.73201
+  duration_ms: 1.57346
   type: 'test'
   ...
 # Subtest: 7 days and 2 channels
 ok 11 - 7 days and 2 channels
   ---
-  duration_ms: 7.447991
+  duration_ms: 3.746981
   type: 'test'
   ...
 # Subtest: 30 days
 ok 12 - 30 days
   ---
-  duration_ms: 1.005622
+  duration_ms: 0.364343
   type: 'test'
   ...
 # Subtest: daily crossing year
 ok 13 - daily crossing year
   ---
-  duration_ms: 0.258142
+  duration_ms: 0.341982
   type: 'test'
   ...
 # Subtest: invalid dates and times
 ok 14 - invalid dates and times
   ---
-  duration_ms: 0.339998
+  duration_ms: 0.468177
   type: 'test'
   ...
 # Subtest: deduplicate channels
 ok 15 - deduplicate channels
   ---
-  duration_ms: 0.200897
+  duration_ms: 0.209483
   type: 'test'
   ...
 # Subtest: recommendation opt-in
 ok 16 - recommendation opt-in
   ---
-  duration_ms: 0.125191
+  duration_ms: 0.195249
   type: 'test'
   ...
 1..16
@@ -107,8 +107,6 @@ ok 16 - recommendation opt-in
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 130.36346
+# duration_ms 131.504552
 
-JS syntax: PASS
-Browser: blocked by environment (ERR_BLOCKED_BY_ADMINISTRATOR)
-Live Supabase migration/RLS/Cron and deployment: NOT RUN
+V2.3: existing 16 JS tests passed; node --check public/app.js and public/schedule-ui.js passed. PostgreSQL / live browser not tested. Run supabase/test_v23.sql in target DB.
