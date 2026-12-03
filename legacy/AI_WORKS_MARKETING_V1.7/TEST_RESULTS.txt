@@ -1,0 +1,108 @@
+test_detailed_and_legacy (test_advanced.AdvancedGUI.test_detailed_and_legacy) ... [INFO] AI WORKS MARKETING V1.7 시작
+[INFO] 콘텐츠 초안 생성 완료
+[INFO] 기획 #1 저장 완료
+[INFO] 콘텐츠 초안 생성 완료
+[INFO] 기획 #2 저장 완료
+ok
+test_strategy_guidance (test_advanced.AdvancedGUI.test_strategy_guidance) ... [INFO] AI WORKS MARKETING V1.7 시작
+[INFO] 규칙 기반 전략 초안 생성
+[INFO] 마케팅 전략 저장: AI PICKSTER
+[INFO] 일정 6건 생성 (중복 제외)
+ok
+test_channels (test_advanced.AdvancedTests.test_channels) ... ok
+test_duration (test_advanced.AdvancedTests.test_duration) ... ok
+test_existing_records (test_advanced.AdvancedTests.test_existing_records) ... ok
+test_invalid (test_advanced.AdvancedTests.test_invalid) ... ok
+test_ollama (test_advanced.AdvancedTests.test_ollama) ... ok
+test_tones (test_advanced.AdvancedTests.test_tones) ... ok
+test_all_channels (test_app.CoreTests.test_all_channels) ... ok
+test_brand_crud (test_app.CoreTests.test_brand_crud) ... ok
+test_logs (test_app.CoreTests.test_logs) ... ok
+test_ollama_mock (test_app.CoreTests.test_ollama_mock) ... ok
+test_plans (test_app.CoreTests.test_plans) ... ok
+test_seed_and_reopen (test_app.CoreTests.test_seed_and_reopen) ... ok
+test_validation (test_app.CoreTests.test_validation) ... ok
+test_gui_workflow (test_app.GUITest.test_gui_workflow) ... [INFO] AI WORKS MARKETING V1.7 시작
+[INFO] 콘텐츠 초안 생성 완료
+[INFO] 기획 #1 저장 완료
+[INFO] 기획 #1 변경 저장
+[INFO] 브랜드 저장: GUI 테스트
+ok
+test_audio_and_subtitles (test_audio.AudioTests.test_audio_and_subtitles) ... ok
+test_extract (test_audio.AudioTests.test_extract) ... ok
+test_extract_legacy (test_audio.AudioTests.test_extract_legacy) ... ok
+test_failed_job (test_audio.AudioTests.test_failed_job) ... ok
+test_gui_import (test_audio.AudioTests.test_gui_import) ... [INFO] AI WORKS MARKETING V1.7 시작
+[INFO] 콘텐츠 초안 생성 완료
+[INFO] 내레이션 가져오기 완료
+[INFO] 브랜드 음성 설정 저장
+ok
+test_import (test_audio.AudioTests.test_import) ... ok
+test_missing (test_audio.AudioTests.test_missing) ... ok
+test_settings (test_audio.AudioTests.test_settings) ... ok
+test_split (test_audio.AudioTests.test_split) ... ok
+test_stamp (test_audio.AudioTests.test_stamp) ... ok
+test_all_sizes (test_images.ImageTests.test_all_sizes) ... ok
+test_background_logo (test_images.ImageTests.test_background_logo) ... ok
+test_formats (test_images.ImageTests.test_formats) ... ok
+test_gui_image (test_images.ImageTests.test_gui_image) ... [INFO] AI WORKS MARKETING V1.7 시작
+[INFO] 이미지 생성 완료: 1280×720
+[INFO] 이미지 저장: /tmp/tmpklwryzt_/gui.png
+[INFO] 콘텐츠 초안 생성 완료
+ok
+test_history (test_images.ImageTests.test_history) ... ok
+test_logo_isolation (test_images.ImageTests.test_logo_isolation) ... ok
+test_palettes (test_images.ImageTests.test_palettes) ... ok
+test_upgrade (test_images.ImageTests.test_upgrade) ... ok
+test_validation (test_images.ImageTests.test_validation) ... ok
+test_channels (test_posts.PostsTest.test_channels) ... ok
+test_gui (test_posts.PostsTest.test_gui) ... [INFO] AI WORKS MARKETING V1.7 시작
+[INFO] SNS 게시물 초안 생성 완료
+[INFO] SNS 게시물 기록 저장 완료
+ok
+test_history (test_posts.PostsTest.test_history) ... ok
+test_invalid_url (test_posts.PostsTest.test_invalid_url) ... ok
+test_migration (test_posts.PostsTest.test_migration) ... ok
+test_missing_asset (test_posts.PostsTest.test_missing_asset) ... ok
+test_no_url (test_posts.PostsTest.test_no_url) ... ok
+test_plan (test_posts.PostsTest.test_plan) ... ok
+test_utm (test_posts.PostsTest.test_utm) ... ok
+test_zip (test_posts.PostsTest.test_zip) ... ok
+test_strategy_calendar (test_strategy.NewGUI.test_strategy_calendar) ... [INFO] AI WORKS MARKETING V1.7 시작
+[INFO] 규칙 기반 전략 초안 생성
+[INFO] 마케팅 전략 저장: AI PICKSTER
+[INFO] 일정 6건 생성 (중복 제외)
+[INFO] 일정 정보를 콘텐츠 기획에 전달 (초안 생성 버튼을 누르세요)
+[INFO] 일정 저장 완료
+ok
+test_brand_isolation (test_strategy.StrategyTests.test_brand_isolation) ... ok
+test_event (test_strategy.StrategyTests.test_event) ... ok
+test_legacy_migration (test_strategy.StrategyTests.test_legacy_migration) ... ok
+test_month (test_strategy.StrategyTests.test_month) ... ok
+test_strategy (test_strategy.StrategyTests.test_strategy) ... ok
+test_validation (test_strategy.StrategyTests.test_validation) ... ok
+test_week (test_strategy.StrategyTests.test_week) ... ok
+test_actual_mp4 (test_video.VideoTests.test_actual_mp4) ... ok
+test_bounds (test_video.VideoTests.test_bounds) ... ok
+test_equal_bounds (test_video.VideoTests.test_equal_bounds) ... ok
+test_gui (test_video.VideoTests.test_gui) ... [INFO] AI WORKS MARKETING V1.7 시작
+[INFO] 콘텐츠 초안 생성 완료
+ok
+test_invalid_srt (test_video.VideoTests.test_invalid_srt) ... ok
+test_missing_files (test_video.VideoTests.test_missing_files) ... ok
+test_render (test_video.VideoTests.test_render) ... ok
+test_srt (test_video.VideoTests.test_srt) ... ok
+test_store (test_video.VideoTests.test_store) ... ok
+test_channel (test_youtube.YTTests.test_channel) ... ok
+test_gui (test_youtube.YTTests.test_gui) ... [INFO] AI WORKS MARKETING V1.7 시작
+ok
+test_invalid (test_youtube.YTTests.test_invalid) ... ok
+test_missing (test_youtube.YTTests.test_missing) ... ok
+test_payload (test_youtube.YTTests.test_payload) ... ok
+test_store (test_youtube.YTTests.test_store) ... ok
+test_upload (test_youtube.YTTests.test_upload) ... ok
+
+----------------------------------------------------------------------
+Ran 69 tests in 4.368s
+
+OK
