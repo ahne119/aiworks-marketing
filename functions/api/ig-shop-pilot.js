@@ -17,15 +17,20 @@ function id(x) { return typeof x === 'string' && /^\d{1,30}$/.test(x); }
 async function graph(env, path, query, form) {
   const url = new URL('https://graph.facebook.com/' + (env.IG_GRAPH_VERSION || 'v27.0') + '/' + path);
   if (query) url.search = new URLSearchParams(query);
+  const credential = env.IG_META_TOKEN.trim();
+  if (!credential || /[\s\x00-\x1f\x7f]/u.test(credential)) throw fail(503, 'meta_secret_invalid_format');
   let resp, data;
   try {
-    resp = await fetch(url, {
-      method: form ? 'POST' : 'GET', redirect: 'error', signal: AbortSignal.timeout(12000),
-      headers: { Authorization: 'Bearer ' + env.IG_META_TOKEN },
+    resp = await fetch(url.href, {
+      method: form ? 'POST' : 'GET', redirect: 'manual', signal: AbortSignal.timeout(12000),
+      headers: { Authorization: 'Bearer ' + credential },
       ...(form ? { body: new URLSearchParams(form) } : {})
     });
-    data = await resp.json();
-  } catch { throw fail(502, 'meta_response_unverified'); }
+  } catch (err) {
+    throw fail(502, err?.name === 'TimeoutError' || err?.name === 'AbortError' ? 'meta_transport_timeout' : 'meta_transport_failed');
+  }
+  if (resp.status >= 300 && resp.status < 400) throw fail(502, 'meta_redirect_rejected');
+  try { data = await resp.json(); } catch { throw fail(502, 'meta_response_not_json'); }
   if (!resp.ok || data?.error) {
     if (data?.error?.code === 190) throw fail(502, 'meta_reconnect_required');
     if (data?.error?.code === 10 || data?.error?.code === 200) throw fail(502, 'meta_permission_missing');
