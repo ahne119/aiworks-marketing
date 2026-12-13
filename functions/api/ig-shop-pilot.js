@@ -1,7 +1,8 @@
 // AI WORKS: single-account, single-post pilot. Never returns tokens.
 const account = 'shoppingpick.daily';
-const slot = 'shoppingpick-daily:undersink-checklist:1';
-const caption = '싱크대 아래 수납함, 사기 전에 세 곳만 재보세요.\n\n① 입구 폭: 경첩 사이로 수납함이 실제로 통과하는 폭\n② 바닥 깊이: 문을 닫았을 때 남는 깊이\n③ 배관 아래 높이: 수납함이 놓일 자리의 가장 낮은 지점\n\n상품 설명에서는 수납함 안쪽 치수 대신 외경을 확인하세요. 주문 전에 다시 보도록 저장해 두세요.\n\n#쇼핑발견 #주방정리 #정리수납';
+// One new scheduled verification item; the first test asset is not executable on this route.
+const slot = 'shoppingpick-daily:cable-drawer:1';
+const caption = '서랍 속 충전선, 한 더미 대신 세 칸으로 나눠보세요.\n\n① 자주 쓰는 선은 앞쪽에.\n② 예비 선은 뒤쪽에. 양끝이 보이게 느슨하게 감아 두세요.\n③ 용도를 모르는 선은 따로. 연결할 기기를 확인한 뒤 이름표를 붙이세요.\n\n새 정리함이 없어도 작은 상자나 종이 칸막이로 시작할 수 있어요.\n\n#쇼핑발견 #케이블정리 #서랍정리';
 const fail = (status, code) => Object.assign(new Error(code), { status, code });
 function send(state, status = 200) {
   return Response.json(state, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
@@ -70,13 +71,15 @@ export async function onRequest({ request, env }) {
       if (!id(row.media_id)) throw fail(502,'permalink_unverified');
       return send({ account, state: 'published', permalink: await verifyPost(env, row.media_id) });
     }
-    if (request.method === 'GET') return send({ account, state: row?.state || 'ready' });
-    if (request.headers.get('X-AI-Works-Publish') !== 'undersink-checklist-v1') throw fail(400, 'explicit_test_confirmation_required');
+    if (request.method === 'GET') return send({ account, state: row?.state || 'ready', job: 'cable-drawer-v1' });
+    if (request.headers.get('X-AI-Works-Publish') !== 'cable-drawer-v1') throw fail(400, 'explicit_test_confirmation_required');
     if (row) throw fail(409, 'attempt_exists_do_not_retry');
+    const at = Date.parse(env.IG_PILOT_RUN_AT || '');
+    if (!Number.isFinite(at) || Date.now() < at || Date.now() > at + 30 * 60 * 1000) throw fail(409, 'outside_scheduled_window');
     if (env.IG_PILOT_PUBLISH !== 'yes') throw fail(409, 'publishing_disabled');
     const image = new URL(env.IG_PILOT_IMAGE_URL || 'https://invalid.invalid');
     // Media is a single known JPEG from this deployment, not user-supplied request data.
-    if (image.origin !== new URL(request.url).origin || image.pathname !== '/ig-pilot/undersink.jpg' ||
+    if (image.origin !== new URL(request.url).origin || image.pathname !== '/ig-pilot/cable-drawer.jpg' ||
         image.protocol !== 'https:' || image.search || image.hash || image.username || image.password) throw fail(503, 'pilot_image_not_configured');
     const lock = await db.prepare("INSERT OR IGNORE INTO ig_pilot_publications (slot,state) VALUES (?,'locked')").bind(slot).run();
     if (lock.meta.changes !== 1) throw fail(409, 'attempt_exists_do_not_retry');
