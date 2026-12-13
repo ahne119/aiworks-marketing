@@ -1,8 +1,8 @@
 // AI WORKS: single-account, single-post pilot. Never returns tokens.
 const account = 'shoppingpick.daily';
-// One new scheduled verification item; the first test asset is not executable on this route.
-const slot = 'shoppingpick-daily:cable-drawer:1';
-const caption = '서랍 속 충전선, 한 더미 대신 세 칸으로 나눠보세요.\n\n① 자주 쓰는 선은 앞쪽에.\n② 예비 선은 뒤쪽에. 양끝이 보이게 느슨하게 감아 두세요.\n③ 용도를 모르는 선은 따로. 연결할 기기를 확인한 뒤 이름표를 붙이세요.\n\n새 정리함이 없어도 작은 상자나 종이 칸막이로 시작할 수 있어요.\n\n#쇼핑발견 #케이블정리 #서랍정리';
+// One item for the V1 three-day verification. Earlier pilots are not executable here.
+const slot = 'shoppingpick-daily:bathroom-baskets:1';
+const caption = '욕실 선반이 자꾸 어질러진다면, 물건을 쓰는 빈도로 나눠보세요.\n\n① 매일 쓰는 것: 꺼내고 돌려놓기 쉬운 자리에.\n② 여분: 뜯지 않은 것만 한 칸에 모으기.\n③ 가끔 쓰는 것: 별도 바구니에 두고 찾기 쉽게 표시하기.\n\n새 수납함을 사기 전에 집에 있는 바구니로 먼저 배치를 바꿔보세요.\n\n#쇼핑발견 #욕실정리 #정리수납';
 const fail = (status, code) => Object.assign(new Error(code), { status, code });
 function send(state, status = 200) {
   return Response.json(state, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
@@ -45,6 +45,14 @@ async function verifyAccount(env) {
     throw fail(409, 'account_mismatch');
   }
 }
+async function quota(env) {
+  try {
+    const r = (await graph(env, env.IG_ACCOUNT_ID + '/content_publishing_limit', { fields:'quota_usage,config' }))?.data?.[0];
+    const vals = [r?.quota_usage,r?.config?.quota_total,r?.config?.quota_duration];
+    return vals.every(n=>Number.isInteger(n)&&n>=0)
+      ? {used:vals[0], limit:vals[1], window_seconds:vals[2]} : null;
+  } catch { return null; }
+}
 async function verifyPost(env, mediaId) {
   const m = await graph(env, mediaId, { fields: 'id,permalink,media_type,username' });
   let u;
@@ -71,16 +79,21 @@ export async function onRequest({ request, env }) {
       if (!id(row.media_id)) throw fail(502,'permalink_unverified');
       return send({ account, state: 'published', permalink: await verifyPost(env, row.media_id) });
     }
-    if (request.method === 'GET') return send({ account, state: row?.state || 'ready', job: 'cable-drawer-v1' });
-    if (request.headers.get('X-AI-Works-Publish') !== 'cable-drawer-v1') throw fail(400, 'explicit_test_confirmation_required');
+    if (request.method === 'GET') return send({ account, state: row?.state || 'ready', job: 'bathroom-baskets-v1', quota: await quota(env) });
+    if (request.headers.get('X-AI-Works-Publish') !== 'bathroom-baskets-v1') throw fail(400, 'explicit_test_confirmation_required');
     if (row) throw fail(409, 'attempt_exists_do_not_retry');
     const at = Date.parse(env.IG_PILOT_RUN_AT || '');
     if (!Number.isFinite(at) || Date.now() < at || Date.now() > at + 30 * 60 * 1000) throw fail(409, 'outside_scheduled_window');
     if (env.IG_PILOT_PUBLISH !== 'yes') throw fail(409, 'publishing_disabled');
     const image = new URL(env.IG_PILOT_IMAGE_URL || 'https://invalid.invalid');
     // Media is a single known JPEG from this deployment, not user-supplied request data.
-    if (image.origin !== new URL(request.url).origin || image.pathname !== '/ig-pilot/cable-drawer.jpg' ||
+    if (image.origin !== new URL(request.url).origin || image.pathname !== '/ig-pilot/bathroom-baskets.jpg' ||
         image.protocol !== 'https:' || image.search || image.hash || image.username || image.password) throw fail(503, 'pilot_image_not_configured');
+    const hit = (await graph(env, env.IG_ACCOUNT_ID + '/media', {fields:'caption',limit:'20'}))?.data;
+    if (!Array.isArray(hit)) throw fail(502,'duplicate_check_unavailable');
+    if (hit.some(r=>typeof r.caption==='string'&&r.caption.normalize('NFC').trim()===caption.normalize('NFC').trim())) throw fail(409,'matching_post_already_exists');
+    const q = await quota(env);
+    if (q && q.used>=q.limit) throw fail(409,'account_quota_reached');
     const lock = await db.prepare("INSERT OR IGNORE INTO ig_pilot_publications (slot,state) VALUES (?,'locked')").bind(slot).run();
     if (lock.meta.changes !== 1) throw fail(409, 'attempt_exists_do_not_retry');
     stage = 'locked';
